@@ -34,6 +34,18 @@ The release is a self-contained, single-file Windows x64 app; you do not need to
 
 Some MAS workflows open the original MAS console so its own checks, choices, and confirmation steps are preserved. Follow the prompts shown there as well.
 
+## How to use the app
+
+1. Open the app and choose the tool you need. Approve the Windows permission prompt only for workflows that require administrator access.
+2. Read the confirmation dialog before continuing. Some tools open the MAS console; complete the prompts in that window too.
+3. Check the Activity Log for progress and results. Use **Full Log** if you need to review more output.
+
+### Install Microsoft 365 and activate Office separately
+
+1. Select **Microsoft 365** and confirm. The app downloads and opens Microsoft's interactive installer; follow its prompts to install Office.
+2. Installing Microsoft 365 does **not** activate Office. After installation, select **Ohook** separately if you need that supported MAS activation method and have a valid Office license.
+3. Check the Activity Log and open an Office app to confirm it works. The app's Click-to-Run detection is only an installation check; it does not verify activation or that Word or Excel starts correctly.
+
 ## Temporary files and limitations
 
 - The embedded MAS script is written to a uniquely named temporary file when needed and removed after its workflow ends. If a workflow cannot be stopped safely or Windows prevents cleanup, the file may remain.
