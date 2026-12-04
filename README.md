@@ -32,7 +32,7 @@ The [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/f
   <img src="docs/screenshot/virustotal-v1.1.0.png" alt="VirusTotal scan showing 1 of 65 vendors flagged the file" width="900">
 </p>
 
-VirusTotal results can change over time. A single-vendor detection can be a false positive, but scan results alone cannot prove that a file is safe; undetected results from other vendors are not a guarantee. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
+VirusTotal results can change over time. A single-vendor detection can be a false positive. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
 
 ## What it includes
 
