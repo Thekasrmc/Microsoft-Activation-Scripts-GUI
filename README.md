@@ -71,19 +71,6 @@ Some MAS workflows open the original MAS console so its own checks, choices, and
 - **Fix Licensing** may clear licensing records and require Windows or Office to be activated again.
 - Use only software and product keys you are licensed to use. This app does not provide a license or product key.
 
-## Build from source
-
-Requirements: Windows and the **.NET 10 SDK**.
-
-Run these commands from the repository root:
-
-```powershell
-dotnet restore ".\MAS GUI\MySystemGui.csproj"
-dotnet publish ".\MAS GUI\MySystemGui.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:Version=1.1.0 -o ".\MAS GUI\publish\win-x64"
-```
-
-The publish output is `MAS GUI\publish\win-x64\MySystemGui.exe`.
-
 ## Technology and license
 
 Built with **WPF**, **.NET 10**, and [WPF-UI](https://github.com/lepoco/wpfui). See [LICENSE](LICENSE) for this repository's license. The upstream MAS project has its own source, documentation, and licensing.
