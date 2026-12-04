@@ -24,6 +24,16 @@ An independent Windows desktop interface for selected workflows from [Microsoft 
 
 The release is a self-contained, single-file Windows x64 app; you do not need to install .NET or download `MAS_AIO.cmd` separately.
 
+## VirusTotal scan
+
+The [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/file/db345e64e3b99d516a84cf3b6576bd1384b233cceeb02df84e30038cd9c46b34?nocache=1) is available for review. In the screenshot below, 1 of 65 security vendors flagged the file as `W32.Malware.ECBE3937`. The project maintainer believes this isolated detection is a false positive; this is the maintainer's assessment, not a confirmation from VirusTotal or the vendor.
+
+<p align="center">
+  <img src="docs/screenshot/virustotal-v1.1.0.png" alt="VirusTotal scan showing 1 of 65 vendors flagged the file" width="900">
+</p>
+
+VirusTotal results can change over time. A single-vendor detection can be a false positive, but scan results alone cannot prove that a file is safe; undetected results from other vendors are not a guarantee. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
+
 ## What it includes
 
 - **MAS workflows:** Open supported HWID, Ohook, TSforge, and Online KMS actions.
