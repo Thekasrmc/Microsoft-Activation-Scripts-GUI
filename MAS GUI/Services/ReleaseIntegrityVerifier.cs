@@ -29,11 +29,9 @@ public sealed class ReleaseIntegrityVerifier
         ArgumentException.ThrowIfNullOrWhiteSpace(executablePath);
 
         var fullExecutablePath = Path.GetFullPath(executablePath);
-        var packageDirectory = Path.GetDirectoryName(fullExecutablePath)
-            ?? throw new InvalidOperationException("The application directory could not be determined.");
         var executableHash = await ComputeSha256Async(fullExecutablePath, cancellationToken);
         var releases = await GetReleasesAsync(cancellationToken);
-        var releaseAssets = new List<(GitHubRelease Release, GitHubReleaseAsset Asset, string AssetName, string Hash)>();
+        var releaseAssets = new List<(GitHubRelease Release, string Hash)>();
         foreach (var release in releases.Where(release => !release.Draft))
         {
             foreach (var asset in release.Assets ?? [])
@@ -53,7 +51,7 @@ public sealed class ReleaseIntegrityVerifier
                 var hash = TryParseSha256(asset.Digest);
                 if (hash is not null)
                 {
-                    releaseAssets.Add((release, asset, assetName, hash));
+                    releaseAssets.Add((release, hash));
                 }
             }
         }
@@ -63,9 +61,9 @@ public sealed class ReleaseIntegrityVerifier
             throw new InvalidDataException("GitHub did not provide SHA-256 digests for any released executable.");
         }
 
-        var matchingAsset = releaseAssets.FirstOrDefault(item =>
+        var matchingRelease = releaseAssets.FirstOrDefault(item =>
             string.Equals(item.Hash, executableHash, StringComparison.OrdinalIgnoreCase));
-        if (matchingAsset.Asset is null)
+        if (matchingRelease.Release is null)
         {
             return new ReleaseIntegrityResult(
                 false,
@@ -73,69 +71,9 @@ public sealed class ReleaseIntegrityVerifier
                 "published in the official GitHub Releases.");
         }
 
-        if (matchingAsset.AssetName.IndexOfAny(['\\', '/']) >= 0 ||
-            Path.GetFileName(matchingAsset.AssetName) != matchingAsset.AssetName)
-        {
-            throw new InvalidDataException("GitHub returned an invalid release asset filename.");
-        }
-
-        var expectedFilePath = Path.Combine(packageDirectory, matchingAsset.AssetName);
-        var actualEntries = Directory.EnumerateFileSystemEntries(packageDirectory)
-            .Select(Path.GetFileName)
-            .OfType<string>()
-            .Where(name => name.Length > 0)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var expectedEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            matchingAsset.AssetName
-        };
-        var missingEntries = expectedEntries
-            .Where(name => !File.Exists(Path.Combine(packageDirectory, name)))
-            .ToArray();
-        var unexpectedEntries = actualEntries.Except(expectedEntries).OrderBy(name => name).ToArray();
-        var modifiedEntries = new List<string>();
-
-        if (File.Exists(expectedFilePath))
-        {
-            var packageFileHash = string.Equals(
-                fullExecutablePath,
-                expectedFilePath,
-                StringComparison.OrdinalIgnoreCase)
-                ? executableHash
-                : await ComputeSha256Async(expectedFilePath, cancellationToken);
-
-            if (!string.Equals(packageFileHash, matchingAsset.Hash, StringComparison.OrdinalIgnoreCase))
-            {
-                modifiedEntries.Add(matchingAsset.AssetName);
-            }
-        }
-
-        if (missingEntries.Length > 0 || unexpectedEntries.Length > 0 || modifiedEntries.Count > 0)
-        {
-            var details = new List<string>();
-            AddEntries(details, "Missing", missingEntries);
-            AddEntries(details, "Modified", modifiedEntries);
-            AddEntries(details, "Unexpected", unexpectedEntries);
-
-            return new ReleaseIntegrityResult(
-                false,
-                $"The application folder does not match GitHub Release {matchingAsset.Release.TagName}:\n" +
-                string.Join("\n", details));
-        }
-
-        if (!string.Equals(
-                fullExecutablePath,
-                expectedFilePath,
-                StringComparison.OrdinalIgnoreCase))
-        {
-            return new ReleaseIntegrityResult(
-                false,
-                $"The official executable must keep its release filename '{matchingAsset.AssetName}'.");
-        }
-
         return new ReleaseIntegrityResult(
             true,
-            $"Verified against GitHub Release {matchingAsset.Release.TagName}.");
+            $"Verified against GitHub Release {matchingRelease.Release.TagName}.");
     }
 
     private async Task<List<GitHubRelease>> GetReleasesAsync(CancellationToken cancellationToken)
@@ -211,16 +149,6 @@ public sealed class ReleaseIntegrityVerifier
         return hash.Length == 64 && hash.All(Uri.IsHexDigit)
             ? hash
             : null;
-    }
-
-    private static void AddEntries(List<string> details, string label, IEnumerable<string> entries)
-    {
-        var values = entries.ToArray();
-        if (values.Length > 0)
-        {
-            details.Add($"{label}: {string.Join(", ", values.Take(20))}" +
-                        (values.Length > 20 ? $", and {values.Length - 20} more" : string.Empty));
-        }
     }
 
     private static HttpClient CreateHttpClient()
