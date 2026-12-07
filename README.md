@@ -18,11 +18,20 @@ An independent Windows desktop interface for selected workflows from [Microsoft 
 
 ## Download and start
 
-1. Download **[MAS-GUI.exe](https://github.com/Thekasrmc/Microsoft-Activation-Scripts-GUI/releases/download/v1.1.0/MAS_GUI.exe)** from the latest GitHub Release.
-2. Open the downloaded file. Windows may request administrator permission because some system and MAS workflows require it.
-3. Choose a tool and follow its confirmation prompts. Progress and messages appear in the Activity Log.
+1. Download **[MAS_GUI.exe](https://github.com/Thekasrmc/Microsoft-Activation-Scripts-GUI/releases/latest/download/MAS_GUI.exe)** from the latest GitHub Release.
+2. Put the executable by itself in a dedicated folder, such as `C:\Apps\MAS GUI`. The integrity check reports any extra files in that folder.
+3. Open the executable. Windows may request administrator permission because some system and MAS workflows require it.
+4. Choose a tool and follow its confirmation prompts. Progress and messages appear in the Activity Log.
 
 The release is a self-contained, single-file Windows x64 app; you do not need to install .NET or download `MAS_AIO.cmd` separately.
+
+## Release integrity check
+
+In Release builds that include this check, the app connects to this repository's GitHub Releases and compares the running executable's SHA-256 with published release assets. It also checks that the dedicated app folder contains only the matching release executable. A file that does not match, or an unexpected or missing file, prevents the main window from opening and is reported to the user. Files are never deleted automatically.
+
+An Internet connection is required each time the app starts, and GitHub API availability and rate limits apply. If GitHub cannot be reached or does not provide usable SHA-256 metadata, the app will not start. This verifies that the file matches an asset published in this repository; it cannot prove which URL was used to obtain identical bytes, guarantee protection against someone who modifies the verifier itself, or prevent every form of local tampering.
+
+Older release builds do not include this startup check. Download the latest release to get the version with GitHub Release verification.
 
 ## VirusTotal scan
 
