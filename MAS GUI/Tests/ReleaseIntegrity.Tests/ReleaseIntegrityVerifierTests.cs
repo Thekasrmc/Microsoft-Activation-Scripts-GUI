@@ -27,15 +27,29 @@ public sealed class ReleaseIntegrityVerifierTests
     }
 
     [TestMethod]
-    public async Task VerifiesExecutableInExactOfficialPackage()
+    public async Task VerifiesExecutableAlongsideOtherDownloads()
     {
         var executablePath = await WriteExecutableAsync(ExecutableName, OfficialExecutable);
+        await File.WriteAllTextAsync(Path.Combine(_packageDirectory, "desktop.ini"), "folder settings");
+        await File.WriteAllTextAsync(Path.Combine(_packageDirectory, "doc.pdf"), "user document");
+        Directory.CreateDirectory(Path.Combine(_packageDirectory, "Other files"));
         using var client = CreateClient(CreateReleaseJson(ExecutableName, OfficialExecutable));
 
         var result = await new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath);
 
         Assert.IsTrue(result.IsVerified, result.Message);
         StringAssert.Contains(result.Message, "v1.1.0");
+    }
+
+    [TestMethod]
+    public async Task VerifiesOfficialExecutableWhenItsLocalFilenameDiffers()
+    {
+        var executablePath = await WriteExecutableAsync("downloaded-copy.exe", OfficialExecutable);
+        using var client = CreateClient(CreateReleaseJson(ExecutableName, OfficialExecutable));
+
+        var result = await new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath);
+
+        Assert.IsTrue(result.IsVerified, result.Message);
     }
 
     [TestMethod]
@@ -49,46 +63,6 @@ public sealed class ReleaseIntegrityVerifierTests
 
         Assert.IsFalse(result.IsVerified);
         StringAssert.Contains(result.Message, "does not match");
-    }
-
-    [TestMethod]
-    public async Task RejectsUnexpectedPackageFiles()
-    {
-        var executablePath = await WriteExecutableAsync(ExecutableName, OfficialExecutable);
-        await File.WriteAllTextAsync(Path.Combine(_packageDirectory, "notes.txt"), "extra");
-        using var client = CreateClient(CreateReleaseJson(ExecutableName, OfficialExecutable));
-
-        var result = await new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath);
-
-        Assert.IsFalse(result.IsVerified);
-        StringAssert.Contains(result.Message, "Unexpected: notes.txt");
-    }
-
-    [TestMethod]
-    public async Task RejectsUnexpectedPackageDirectories()
-    {
-        var executablePath = await WriteExecutableAsync(ExecutableName, OfficialExecutable);
-        Directory.CreateDirectory(Path.Combine(_packageDirectory, "extra"));
-        using var client = CreateClient(CreateReleaseJson(ExecutableName, OfficialExecutable));
-
-        var result = await new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath);
-
-        Assert.IsFalse(result.IsVerified);
-        StringAssert.Contains(result.Message, "Unexpected: extra");
-    }
-
-    [TestMethod]
-    public async Task ReportsMissingAndRenamedPackageAsset()
-    {
-        const string officialAssetName = "OfficialName.exe";
-        var executablePath = await WriteExecutableAsync(ExecutableName, OfficialExecutable);
-        using var client = CreateClient(CreateReleaseJson(officialAssetName, OfficialExecutable));
-
-        var result = await new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath);
-
-        Assert.IsFalse(result.IsVerified);
-        StringAssert.Contains(result.Message, $"Missing: {officialAssetName}");
-        StringAssert.Contains(result.Message, $"Unexpected: {ExecutableName}");
     }
 
     [TestMethod]
