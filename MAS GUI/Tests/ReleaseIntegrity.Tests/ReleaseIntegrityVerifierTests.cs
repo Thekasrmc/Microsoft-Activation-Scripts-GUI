@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using MySystemGui;
 using MySystemGui.Services;
 
 namespace ReleaseIntegrity.Tests;
@@ -73,6 +74,17 @@ public sealed class ReleaseIntegrityVerifierTests
 
         await Assert.ThrowsExactlyAsync<HttpRequestException>(
             () => new ReleaseIntegrityVerifier(client).VerifyAsync(executablePath));
+    }
+
+    [STATestMethod]
+    public void MainWindowLoadsResourcesFromPublishedAssemblyName()
+    {
+        var app = new App();
+        var window = new MainWindow();
+
+        Assert.AreEqual("MAS_GUI", typeof(App).Assembly.GetName().Name);
+        window.Close();
+        app.Shutdown();
     }
 
     private async Task<string> WriteExecutableAsync(string name, byte[] bytes)

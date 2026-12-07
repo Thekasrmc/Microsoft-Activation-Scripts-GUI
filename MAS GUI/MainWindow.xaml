@@ -3,7 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  Title="Microsoft-Activation-Scripts GUI"
-                 Icon="/MySystemGui;component/logo.png"
+                 Icon="/MAS_GUI;component/logo.png"
                  Width="1100"
                  Height="680"
                  MinWidth="900"
@@ -11,7 +11,7 @@
                  WindowStartupLocation="CenterScreen"
                  Background="#101014"
                  Foreground="#F3F4F6"
-                 FontFamily="pack://application:,,,/MySystemGui;component/Fonts/#Inter"
+                 FontFamily="pack://application:,,,/MAS_GUI;component/Fonts/#Inter"
                  ExtendsContentIntoTitleBar="True">
     <ui:FluentWindow.Resources>
         <Style TargetType="{x:Type ui:TitleBarButton}"
@@ -480,7 +480,7 @@
                 IsHitTestVisible="False"
                 Opacity="0.018">
             <Border.Background>
-                <ImageBrush ImageSource="/MySystemGui;component/ambient-noise.png"
+                <ImageBrush ImageSource="/MAS_GUI;component/ambient-noise.png"
                             TileMode="Tile"
                             Viewport="0,0,512,512"
                             ViewportUnits="Absolute"
@@ -503,7 +503,7 @@
                      ShowClose="True">
             <ui:TitleBar.Header>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/MySystemGui;component/logo.png"
+                    <Image Source="/MAS_GUI;component/logo.png"
                            Width="32"
                            Height="32"
                            Stretch="Uniform"
@@ -555,7 +555,7 @@
                             Margin="0,0,8,0"
                             Click="BtnGithub_Click"
                             ToolTip="Open MAS website">
-                        <Image Source="/MySystemGui;component/gitlogo.png"
+                        <Image Source="/MAS_GUI;component/gitlogo.png"
                                Width="21"
                                Height="21"
                                Stretch="Uniform"
@@ -957,7 +957,7 @@
                         <RichTextBox x:Name="TxtConsole"
                                      Background="Transparent"
                                      CaretBrush="#E044B8"
-                                     FontFamily="pack://application:,,,/MySystemGui;component/Fonts/#Inter"
+                                     FontFamily="pack://application:,,,/MAS_GUI;component/Fonts/#Inter"
                                      FontSize="13"
                                      IsReadOnly="True"
                                      IsReadOnlyCaretVisible="True"
@@ -966,7 +966,7 @@
                                      BorderThickness="0"
                                      Padding="2,4">
                             <FlowDocument Background="Transparent"
-                                          FontFamily="pack://application:,,,/MySystemGui;component/Fonts/#Inter"
+                                          FontFamily="pack://application:,,,/MAS_GUI;component/Fonts/#Inter"
                                           FontSize="13"
                                           FontWeight="Medium"
                                           PagePadding="0">
