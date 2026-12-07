@@ -32,7 +32,7 @@ The [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/f
   <img src="docs/screenshot/virustotal-v1.1.0.png" alt="VirusTotal scan showing 1 of 65 vendors flagged the file" width="900">
 </p>
 
-VirusTotal results can change over time. A single-vendor detection can be a false positive, but scan results alone cannot prove that a file is safe; undetected results from other vendors are not a guarantee. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
+VirusTotal results can change over time. A single-vendor detection can be a false positive. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
 
 ## What it includes
 
@@ -70,19 +70,6 @@ Some MAS workflows open the original MAS console so its own checks, choices, and
 - Activation and repair workflows may change Windows or Office licensing and system state. Read prompts and review the output before proceeding.
 - **Fix Licensing** may clear licensing records and require Windows or Office to be activated again.
 - Use only software and product keys you are licensed to use. This app does not provide a license or product key.
-
-## Build from source
-
-Requirements: Windows and the **.NET 10 SDK**.
-
-Run these commands from the repository root:
-
-```powershell
-dotnet restore ".\MAS GUI\MySystemGui.csproj"
-dotnet publish ".\MAS GUI\MySystemGui.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:Version=1.1.0 -o ".\MAS GUI\publish\win-x64"
-```
-
-The publish output is `MAS GUI\publish\win-x64\MySystemGui.exe`.
 
 ## Technology and license
 
