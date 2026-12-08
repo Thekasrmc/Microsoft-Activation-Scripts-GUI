@@ -34,9 +34,9 @@ If Windows displays **Smart App Control has blocked this app** (for example, blo
 
 - **Security note:** This project is an independent third-party GUI wrapper rather than a code-signed commercial release, so Windows or security tools may block it. Review the source code, verify the release source, and run only files you trust.
 - **How to resolve:**
-  1. Open **Windows Security** > **App & browser control** > **Smart App Control settings**.
-  2. If Smart App Control is **On** and you choose to proceed after evaluating the risk, note that turning it **Off** is permanent on the current Windows installation unless you reset or reinstall Windows.
-  3. Alternatively, review or build the project from source yourself rather than running an unverified binary.
+  - Open **Windows Security** > **App & browser control** > **Smart App Control settings**.
+  - If Smart App Control is **On** and you choose to proceed after evaluating the risk, note that turning it **Off** is permanent on the current Windows installation unless you reset or reinstall Windows.
+  - Alternatively, review or build the project from source yourself rather than running an unverified binary.
 
 ## Release integrity check
 
