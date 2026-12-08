@@ -24,6 +24,18 @@ An independent Windows desktop interface for selected workflows from [Microsoft 
 
 The release is a self-contained, single-file Windows x64 app; you do not need to install .NET or download `MAS_AIO.cmd` separately.
 
+## Smart App Control blocked the app
+
+ <img src="docs/screenshot/Smartapp.webp" alt="Smart App Fix" width="500">
+
+If Windows shows **Smart App Control has blocked this app** (for example, blocking `MAS_GUI.exe` or a setup file because it was flagged as untrusted or potentially harmful), Smart App Control is preventing the executable from running to protect your system.
+
+- **Security note:** Because this project is an independent third-party GUI wrapper rather than a code-signed commercial release, Windows or antivirus tools may block it. Review the source code, verify the release source, and only run files you trust.
+- **How to resolve:**
+  1. Check **Windows Security** > **App & browser control** > **Smart App Control settings**.
+  2. If Smart App Control is set to **On** and you still choose to proceed after reviewing the risk, note that turning Smart App Control to **Off** is permanent on the current Windows installation unless you reset Windows.
+  3. Alternatively, inspect or build the project from source yourself rather than running an unverified binary.
+
 ## Release integrity check
 
 In Release builds that include this check, the app connects to this repository's GitHub Releases and compares the running executable's SHA-256 with published release assets. This checks the entire single-file executable, including its embedded code and resources. Other files beside the app—such as documents or `desktop.ini` in Downloads—are ignored, so the app can be opened directly after downloading. An executable that does not match a published release prevents the main window from opening.
