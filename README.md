@@ -1,6 +1,6 @@
 # Microsoft Activation Scripts GUI
 
-An independent Windows desktop interface for selected workflows from [Microsoft Activation Scripts (MAS)](https://github.com/massgravel/Microsoft-Activation-Scripts). The app brings common actions, system checks, troubleshooting, and an official Microsoft 365 installer download together in one place.
+An independent Windows desktop interface for selected workflows from [Microsoft Activation Scripts (MAS)](https://github.com/massgravel/Microsoft-Activation-Scripts). It brings common actions, system checks, troubleshooting workflows, and an official Microsoft 365 installer download together in one place.
 
 <p align="center">
   <img src="MAS%20GUI/logo.png" alt="Microsoft Activation Scripts GUI logo" width="112">
@@ -19,78 +19,80 @@ An independent Windows desktop interface for selected workflows from [Microsoft 
 ## Download and start
 
 1. Download **[MAS_GUI.exe](https://github.com/Thekasrmc/Microsoft-Activation-Scripts-GUI/releases/latest/download/MAS_GUI.exe)** from the latest GitHub Release.
-2. Open the downloaded executable directly; no special folder is required. Windows may request administrator permission because some system and MAS workflows require it.
-3. Choose a tool and follow its confirmation prompts. Progress and messages appear in the Activity Log.
+2. Run the executable directly; no special folder is required. Approve Windows administrator prompts only when a selected workflow requires elevated privileges.
+3. Choose a tool and follow its confirmation prompts. Progress and status messages appear in the **Activity Log**.
 
-The release is a self-contained, single-file Windows x64 app; you do not need to install .NET or download `MAS_AIO.cmd` separately.
+The release is a self-contained, single-file Windows x64 build—you do not need to install .NET separately or download `MAS_AIO.cmd` manually.
 
 ## Smart App Control blocked the app
 
- <img src="docs/screenshot/Smartapp.webp" alt="Smart App Fix" width="500">
+<p align="center">
+  <img src="docs/screenshot/Smartapp.webp" alt="Smart App Control has blocked this app dialog" width="500">
+</p>
 
-If Windows shows **Smart App Control has blocked this app** (for example, blocking `MAS_GUI.exe` or a setup file because it was flagged as untrusted or potentially harmful), Smart App Control is preventing the executable from running to protect your system.
+If Windows displays **Smart App Control has blocked this app** (for example, blocking `MAS_GUI.exe` or a setup file because it was flagged as untrusted or potentially harmful), Smart App Control is blocking execution to protect your system.
 
-- **Security note:** Because this project is an independent third-party GUI wrapper rather than a code-signed commercial release, Windows or antivirus tools may block it. Review the source code, verify the release source, and only run files you trust.
+- **Security note:** This project is an independent third-party GUI wrapper rather than a code-signed commercial release, so Windows or security tools may block it. Review the source code, verify the release source, and run only files you trust.
 - **How to resolve:**
-  1. Check **Windows Security** > **App & browser control** > **Smart App Control settings**.
-  2. If Smart App Control is set to **On** and you still choose to proceed after reviewing the risk, note that turning Smart App Control to **Off** is permanent on the current Windows installation unless you reset Windows.
-  3. Alternatively, inspect or build the project from source yourself rather than running an unverified binary.
+  1. Open **Windows Security** > **App & browser control** > **Smart App Control settings**.
+  2. If Smart App Control is **On** and you choose to proceed after evaluating the risk, note that turning it **Off** is permanent on the current Windows installation unless you reset or reinstall Windows.
+  3. Alternatively, review or build the project from source yourself rather than running an unverified binary.
 
 ## Release integrity check
 
-In Release builds that include this check, the app connects to this repository's GitHub Releases and compares the running executable's SHA-256 with published release assets. This checks the entire single-file executable, including its embedded code and resources. Other files beside the app—such as documents or `desktop.ini` in Downloads—are ignored, so the app can be opened directly after downloading. An executable that does not match a published release prevents the main window from opening.
+In release builds that include this check, the app queries this repository's GitHub Releases and compares the running executable's SHA-256 hash against published release assets. This verifies the entire single-file executable, including embedded code and resources. Nearby files—such as documents or `desktop.ini` in your Downloads folder—are ignored, so you can launch the app directly after downloading. If the hash does not match a published release asset, the main window will not open.
 
-An Internet connection is required each time the app starts, and GitHub API availability and rate limits apply. If GitHub cannot be reached or does not provide usable SHA-256 metadata, the app will not start. This verifies that the file matches an asset published in this repository; it cannot prove which URL was used to obtain identical bytes, guarantee protection against someone who modifies the verifier itself, or prevent every form of local tampering.
+An Internet connection is required at startup, and GitHub API availability and rate limits apply. If GitHub cannot be reached or does not return usable SHA-256 metadata, the app will not start. This check confirms that the binary matches an asset published in this repository; it cannot verify which URL delivered the file, protect against tampering with the verifier itself, or prevent every form of local modification.
 
-Older release builds do not include this startup check. Download the latest release to get the version with GitHub Release verification.
+Older release builds do not include this startup check. Download the latest release for a build with GitHub Release verification.
 
 ## VirusTotal scan
 
-The [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/file/db345e64e3b99d516a84cf3b6576bd1384b233cceeb02df84e30038cd9c46b34?nocache=1) is available for review. In the screenshot below, 1 of 65 security vendors flagged the file as `W32.Malware.ECBE3937`. The project maintainer believes this isolated detection is a false positive; this is the maintainer's assessment, not a confirmation from VirusTotal or the vendor.
+You can review the [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/file/db345e64e3b99d516a84cf3b6576bd1384b233cceeb02df84e30038cd9c46b34?nocache=1). In the screenshot below, 1 of 65 security vendors flagged the file as `W32.Malware.ECBE3937`. The maintainer considers this isolated detection a false positive; this reflects the maintainer's assessment rather than confirmation from VirusTotal or the security vendor.
 
 <p align="center">
   <img src="docs/screenshot/virustotal-v1.1.0.png" alt="VirusTotal scan showing 1 of 65 vendors flagged the file" width="900">
 </p>
 
-VirusTotal results can change over time. A single-vendor detection can be a false positive. Antivirus software may flag or quarantine this app, and we cannot guarantee otherwise. Review the current report and download only from this project's official Releases page. This report applies only to the exact file with the SHA-256 shown above; other builds have different hashes.
+Scan results can change over time, and a single-vendor detection may be a false positive, though antivirus software can still flag or quarantine the file. Check the current report, download only from this repository's official Releases page, and keep in mind that this report applies only to the exact SHA-256 hash above—other builds have different hashes.
 
 ## What it includes
 
-- **MAS workflows:** Open supported HWID, Ohook, TSforge, and Online KMS actions.
-- **Windows and Office tools:** Check activation status and open supported edition and licensing menus.
-- **Microsoft 365 setup:** Download the official Microsoft installer to a temporary folder (or reuse a cached copy), show download progress in the Activity Log, and open it for an interactive setup. The app does not install Office silently.
+- **MAS workflows:** Launch supported HWID, Ohook, TSforge, and Online KMS actions.
+- **Windows and Office tools:** Inspect activation status and open supported edition and licensing menus.
+- **Microsoft 365 setup:** Download the official Microsoft installer to a temporary folder (or reuse a cached copy), display download progress in the **Activity Log**, and launch Microsoft's interactive installer rather than installing silently.
 - **Troubleshooting and extras:** Access supported repair tasks and utility options.
-- **Activity Log:** Review session output or open the full log in a separate window.
+- **Activity Log:** View session output in real time or open the **Full Log** in a separate window.
 
-Some MAS workflows open the original MAS console so its own checks, choices, and confirmation steps are preserved. Follow the prompts shown there as well.
+Some MAS workflows open the original MAS console so its built-in checks, options, and confirmation prompts remain intact. Follow the instructions shown in that console window as well.
 
 ## How to use the app
 
-1. Open the app and choose the tool you need. Approve the Windows permission prompt only for workflows that require administrator access.
-2. Read the confirmation dialog before continuing. Some tools open the MAS console; complete the prompts in that window too.
-3. Check the Activity Log for progress and results. Use **Full Log** if you need to review more output.
+1. Open the app and select the tool you need. Approve Windows administrator prompts only for workflows that require elevated access.
+2. Read confirmation dialogs carefully before continuing. If a tool opens the MAS console, complete the prompts in that window too.
+3. Monitor progress and results in the **Activity Log**, or open **Full Log** for more detailed output.
 
 ### Install Microsoft 365 and activate Office separately
 
-1. Select **Microsoft 365** and confirm. The app downloads and opens Microsoft's interactive installer; follow its prompts to install Office.
-2. Installing Microsoft 365 does **not** activate Office. After installation, select **Ohook** separately if you need that supported MAS activation method and have a valid Office license.
-3. Check the Activity Log and open an Office app to confirm it works. The app's Click-to-Run detection is only an installation check; it does not verify activation or that Word or Excel starts correctly.
+1. Select **Microsoft 365** and confirm. The app downloads and launches Microsoft's interactive installer; follow its prompts to complete installation.
+2. Installing Microsoft 365 does **not** activate Office. Once installation finishes, select **Ohook** separately if you want to use that supported MAS activation method and hold a valid Office license.
+3. Check the **Activity Log** and open an Office app to verify it works. Click-to-Run detection only checks whether installation metadata is present—it does not verify activation or confirm that Word or Excel launches properly.
 
 ## Temporary files and limitations
 
-- The embedded MAS script is written to a uniquely named temporary file when needed and removed after its workflow ends. If a workflow cannot be stopped safely or Windows prevents cleanup, the file may remain.
-- The Microsoft installer is cached at `%TEMP%\MAS GUI\OfficeSetup.exe` and reused if it passes basic file checks. The app does not automatically delete this cached installer.
-- The app checks Office Click-to-Run registry information before and after setup and records the installer's exit code. This does not confirm that Word or Excel starts correctly or that Office is activated.
-- MAS cache files created by older versions are not automatically deleted by this update.
-- An Internet connection is required to download the Microsoft installer and for online MAS workflows.
+- The embedded MAS script is extracted to a uniquely named temporary file when needed and deleted after the workflow completes. It may remain on disk if a workflow cannot exit cleanly or if Windows blocks cleanup.
+- The Microsoft installer is cached at `%TEMP%\MAS GUI\OfficeSetup.exe` and reused when it passes basic file checks. The app does not remove this cached installer automatically.
+- Office Click-to-Run registry checks run before and after setup alongside the installer exit code. These checks do not confirm that Word or Excel starts properly or that Office is activated.
+- Cache files created by older versions are not removed automatically by this update.
+- An Internet connection is required to download the Microsoft installer and run online MAS workflows.
 
 ## Important
 
-- This is an independent graphical frontend, not the official MAS project. The MAS script comes from the upstream project linked above; see its documentation and license for details.
-- Activation and repair workflows may change Windows or Office licensing and system state. Read prompts and review the output before proceeding.
-- **Fix Licensing** may clear licensing records and require Windows or Office to be activated again.
-- Use only software and product keys you are licensed to use. This app does not provide a license or product key.
+- This is an independent graphical frontend, not the official MAS project. Underlying MAS scripts come from the upstream repository linked above—consult its documentation and license for details.
+- Activation and repair workflows can modify Windows or Office licensing state and system configuration. Read all prompts and review output before proceeding.
+- **Fix Licensing** may clear existing licensing records and require Windows or Office to be activated again.
+- Use only software and product keys you are licensed to use. This app does not provide licenses or product keys.
 
 ## Technology and license
 
-Built with **WPF**, **.NET 10**, and [WPF-UI](https://github.com/lepoco/wpfui). See [LICENSE](LICENSE) for this repository's license. The upstream MAS project has its own source, documentation, and licensing.
+Built with **WPF**, **.NET 10**, and [WPF-UI](https://github.com/lepoco/wpfui). See [LICENSE](LICENSE) for this repository's licensing terms. The upstream MAS project maintains its own source code, documentation, and license.
