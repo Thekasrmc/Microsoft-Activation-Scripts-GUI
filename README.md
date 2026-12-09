@@ -49,7 +49,7 @@ The image above shows **Microsoft Defender SmartScreen** ("Windows protected you
 If you see this SmartScreen dialog:
 
 1. Download `MAS_GUI.exe` only from this repository's [latest official Release](https://github.com/Thekasrmc/Microsoft-Activation-Scripts-GUI/releases/latest).
-2. If you have confirmed the file came from that Release and still choose to run it, select **More info**, verify the prompt names `MAS_GUI.exe`, then select **Run anyway**. If you are unsure, select **Don't run**.
+2. If you have confirmed the file came from that Release and still choose to run it, select **`More info`**, verify the prompt names `MAS_GUI.exe`, then select **`Run anyway`**. If you are unsure, select **`Don't run`**.
 
 **Run anyway** bypasses the SmartScreen warning; it does not certify that the app is safe. The GitHub hash check confirms that the executable matches a published Release, but does not prove that the app is harmless.
 
