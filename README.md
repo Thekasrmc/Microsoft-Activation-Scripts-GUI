@@ -38,6 +38,21 @@ If Windows displays **Smart App Control has blocked this app** (for example, blo
   - If Smart App Control is **On** and you choose to proceed after evaluating the risk, note that turning it **Off** is permanent on the current Windows installation unless you reset or reinstall Windows.
   - Alternatively, review or build the project from source yourself rather than running an unverified binary.
 
+## Microsoft Defender SmartScreen warning
+
+<p align="center">
+  <img src="docs/screenshot/Unkownpus.png" alt="Microsoft Defender SmartScreen warning: Windows protected your PC" width="500">
+</p>
+
+The image above shows **Microsoft Defender SmartScreen** ("Windows protected your PC"). This is different from the **Smart App Control** warning described above; each has different options.
+
+If you see this SmartScreen dialog:
+
+1. Download `MAS_GUI.exe` only from this repository's [latest official Release](https://github.com/Thekasrmc/Microsoft-Activation-Scripts-GUI/releases/latest).
+2. If you have confirmed the file came from that Release and still choose to run it, select **More info**, verify the prompt names `MAS_GUI.exe`, then select **Run anyway**. If you are unsure, select **Don't run**.
+
+**Run anyway** bypasses the SmartScreen warning; it does not certify that the app is safe. The GitHub hash check confirms that the executable matches a published Release, but does not prove that the app is harmless.
+
 ## Release integrity check
 
 In release builds that include this check, the app queries this repository's GitHub Releases and compares the running executable's SHA-256 hash against published release assets. This verifies the entire single-file executable, including embedded code and resources. Nearby files—such as documents or `desktop.ini` in your Downloads folder—are ignored, so you can launch the app directly after downloading. If the hash does not match a published release asset, the main window will not open.
