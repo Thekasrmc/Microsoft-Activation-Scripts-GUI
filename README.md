@@ -53,14 +53,6 @@ If you see this SmartScreen dialog:
 
 **Run anyway** bypasses the SmartScreen warning; it does not certify that the app is safe. The GitHub hash check confirms that the executable matches a published Release, but does not prove that the app is harmless.
 
-## Release integrity check
-
-In release builds that include this check, the app queries this repository's GitHub Releases and compares the running executable's SHA-256 hash against published release assets. This verifies the entire single-file executable, including embedded code and resources. Nearby files—such as documents or `desktop.ini` in your Downloads folder—are ignored, so you can launch the app directly after downloading. If the hash does not match a published release asset, the main window will not open.
-
-An Internet connection is required at startup, and GitHub API availability and rate limits apply. If GitHub cannot be reached or does not return usable SHA-256 metadata, the app will not start. This check confirms that the binary matches an asset published in this repository; it cannot verify which URL delivered the file, protect against tampering with the verifier itself, or prevent every form of local modification.
-
-Older release builds do not include this startup check. Download the latest release for a build with GitHub Release verification.
-
 ## VirusTotal scan
 
 You can review the [VirusTotal report for this file's SHA-256](https://www.virustotal.com/gui/file/db345e64e3b99d516a84cf3b6576bd1384b233cceeb02df84e30038cd9c46b34?nocache=1). In the screenshot below, 1 of 65 security vendors flagged the file as `W32.Malware.ECBE3937`. The maintainer considers this isolated detection a false positive; this reflects the maintainer's assessment rather than confirmation from VirusTotal or the security vendor.
@@ -81,11 +73,6 @@ Scan results can change over time, and a single-vendor detection may be a false 
 
 Some MAS workflows open the original MAS console so its built-in checks, options, and confirmation prompts remain intact. Follow the instructions shown in that console window as well.
 
-## How to use the app
-
-1. Open the app and select the tool you need. Approve Windows administrator prompts only for workflows that require elevated access.
-2. Read confirmation dialogs carefully before continuing. If a tool opens the MAS console, complete the prompts in that window too.
-3. Monitor progress and results in the **Activity Log**, or open **Full Log** for more detailed output.
 
 ### Install Microsoft 365 and activate Office separately
 
